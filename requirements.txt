@@ -1,0 +1,4 @@
+paramiko>=3.4.0
+customtkinter>=5.2.2
+requests>=2.31.0
+pyinstaller>=6.0.0

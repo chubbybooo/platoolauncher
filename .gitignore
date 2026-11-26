@@ -1,0 +1,17 @@
+# Backup & user runtime files
+backups/
+admin/admin_config.json
+client/settings.json
+
+# PyInstaller & build artifacts
+dist/
+build/
+*.spec
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/

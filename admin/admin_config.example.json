@@ -1,0 +1,17 @@
+{
+  "source_dir": "../modpack_source",
+  "manifest_output": "../manifest.json",
+  "base_url": "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/modpack_source",
+  "sftp": {
+    "host": "your.server.ip",
+    "port": 22,
+    "username": "your_username",
+    "password": "your_password",
+    "remote_worlds": [
+      "/world",
+      "/world_nether",
+      "/world_the_end"
+    ],
+    "backup_dir": "../backups"
+  }
+}
