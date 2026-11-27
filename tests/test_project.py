@@ -20,6 +20,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "admin"))
 sys.path.insert(0, str(ROOT_DIR / "client"))
 
+import admin_gui  # noqa: E402
 import admin_tool  # noqa: E402
 import client_gui  # noqa: E402
 
@@ -138,6 +139,24 @@ class TestAdminTool(unittest.TestCase):
             self.assertIn("100 MB", printed_text)
             self.assertIn("resourcepacks/huge_pack.zip", printed_text)
 
+    def test_build_manifest_includes_news_when_provided(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "modpack_source"
+            (source / "mods").mkdir(parents=True)
+            (source / "mods" / "a.jar").write_bytes(b"abc")
+            manifest_path = root / "manifest.json"
+
+            manifest = admin_tool.build_manifest(
+                source,
+                manifest_path,
+                "https://example.com/modpack_source",
+                news={"title": "Patch 1.1", "body": "Added new mods"},
+            )
+            self.assertEqual(manifest["news"]["title"], "Patch 1.1")
+            self.assertEqual(manifest["news"]["body"], "Added new mods")
+            self.assertIn("date", manifest["news"])
+
     def test_download_dir_recursive_downloads_nested_world_and_handles_locked_file(self) -> None:
         fake_tree = {
             "world": {
@@ -172,6 +191,44 @@ class TestAdminTool(unittest.TestCase):
             self.assertEqual(stats["files"], 4)
             self.assertEqual(len(stats["errors"]), 1)
             self.assertIn("/world/session.lock", stats["errors"][0])
+
+    def test_cleanup_old_backups_keeps_two_latest_dates_and_never_wipes_all(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            backup_root = Path(tmp)
+            # 4 distinct dates (plus 2 backups on newest date) and 1 non-matching manual folder
+            for name in (
+                "world_2026-11-20_10-00",
+                "world_2026-11-21_12-00",
+                "world_2026-11-25_09-00",
+                "world_2026-11-26_18-00",
+                "world_2026-11-26_22-00",
+                "custom_manual_save",
+            ):
+                (backup_root / name).mkdir()
+
+            deleted = admin_tool.cleanup_old_backups(backup_root, keep_days=2)
+            self.assertEqual(
+                set(deleted),
+                {"world_2026-11-20_10-00", "world_2026-11-21_12-00"},
+            )
+            remaining = {p.name for p in backup_root.iterdir()}
+            self.assertEqual(
+                remaining,
+                {
+                    "world_2026-11-25_09-00",
+                    "world_2026-11-26_18-00",
+                    "world_2026-11-26_22-00",
+                    "custom_manual_save",
+                },
+            )
+
+            # Even if the remaining 2 dates are very old, never delete all backups
+            old_root = Path(tmp) / "very_old"
+            old_root.mkdir()
+            (old_root / "world_2025-01-01_10-00").mkdir()
+            (old_root / "world_2025-01-05_10-00").mkdir()
+            self.assertEqual(admin_tool.cleanup_old_backups(old_root, keep_days=2), [])
+            self.assertEqual(len(list(old_root.iterdir())), 2)
 
 
 class TestClientSync(unittest.TestCase):
@@ -307,6 +364,119 @@ class TestClientSync(unittest.TestCase):
                 for rel, data in files_data.items():
                     self.assertEqual((mc_dir / rel).read_bytes(), data)
                 self.assertGreaterEqual(len(progress_events), 6)
+            finally:
+                httpd.shutdown()
+                httpd.server_close()
+
+    def test_list_installed_mods_scans_jar_and_disabled_sorted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            mc_dir = Path(tmp)
+            self.assertEqual(client_gui.list_installed_mods(mc_dir), [])
+
+            mods_dir = mc_dir / "mods"
+            mods_dir.mkdir()
+            (mods_dir / "zeta-mod.jar.disabled").write_bytes(b"12345")
+            (mods_dir / "Alpha-mod.JAR").write_bytes(b"123")
+            (mods_dir / "readme.txt").write_text("ignore me", encoding="utf-8")
+
+            mods = client_gui.list_installed_mods(mc_dir)
+            self.assertEqual(
+                mods,
+                [
+                    {"name": "Alpha-mod.JAR", "size": 3, "enabled": True},
+                    {"name": "zeta-mod.jar.disabled", "size": 5, "enabled": False},
+                ],
+            )
+
+    def test_toggle_mod_enabled_renames_between_jar_and_disabled(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            mc_dir = Path(tmp)
+            mods_dir = mc_dir / "mods"
+            mods_dir.mkdir()
+            (mods_dir / "sodium.jar").write_bytes(b"jar-bytes")
+
+            off = client_gui.toggle_mod_enabled(mc_dir, "sodium.jar")
+            self.assertEqual(off["name"], "sodium.jar.disabled")
+            self.assertFalse(off["enabled"])
+            self.assertTrue((mods_dir / "sodium.jar.disabled").is_file())
+
+            on = client_gui.toggle_mod_enabled(mc_dir, "sodium.jar.disabled")
+            self.assertEqual(on["name"], "sodium.jar")
+            self.assertTrue(on["enabled"])
+            self.assertTrue((mods_dir / "sodium.jar").is_file())
+
+    def test_client_and_admin_api_basic_state(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            mc_dir = root / ".minecraft"
+            mc_dir.mkdir()
+            with patch.object(client_gui, "get_default_minecraft_dir", return_value=str(mc_dir)):
+                client_api = client_gui.ClientApi(settings_path=root / "settings.json")
+                c_state = client_api.get_state()
+                self.assertIn("settings", c_state)
+                self.assertEqual(c_state["mods"], [])
+
+            admin_base = root / "admin"
+            admin_base.mkdir()
+            admin_api = admin_gui.AdminApi(base_dir=admin_base)
+            a_state = admin_api.get_state()
+            self.assertIn("config", a_state)
+            saved_news = admin_api.save_news("Hello", "Server updated")
+            self.assertEqual(saved_news["news"]["title"], "Hello")
+            self.assertEqual(admin_api.set_theme("dark")["theme"], "dark")
+            self.assertEqual(client_api.set_theme("dark")["theme"], "dark")
+
+    def test_client_check_updates_detects_missing_and_synced_states(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            server_root = root / "remote"
+            (server_root / "mods").mkdir(parents=True)
+            mod_bytes = b"sample-mod"
+            (server_root / "mods" / "a.jar").write_bytes(mod_bytes)
+
+            class QuietHandler(http.server.SimpleHTTPRequestHandler):
+                def __init__(self, *args, **kwargs):
+                    super().__init__(*args, directory=str(server_root), **kwargs)
+
+                def log_message(self, format, *args):  # noqa: A002
+                    pass
+
+            httpd = socketserver.TCPServer(("127.0.0.1", 0), QuietHandler)
+            port = httpd.server_address[1]
+            thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+            thread.start()
+
+            try:
+                base_url = f"http://127.0.0.1:{port}"
+                manifest = {
+                    "version": "2026-11-26_20-35-00",
+                    "news": {"title": "Update", "body": "New mod"},
+                    "files": [
+                        {
+                            "path": "mods/a.jar",
+                            "hash": hashlib.sha256(mod_bytes).hexdigest(),
+                            "url": f"{base_url}/mods/a.jar",
+                        }
+                    ],
+                }
+                (server_root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+                mc_dir = root / ".minecraft"
+                mc_dir.mkdir()
+                api = client_gui.ClientApi(settings_path=root / "settings.json")
+                api.save_config(str(mc_dir), f"{base_url}/manifest.json")
+
+                before = api.check_updates()
+                self.assertTrue(before["ok"])
+                self.assertTrue(before["has_updates"])
+                self.assertEqual(before["to_download"], 1)
+                self.assertEqual(before["news"]["title"], "Update")
+
+                client_gui.run_sync(mc_dir, f"{base_url}/manifest.json", client_gui.DEFAULT_IGNORE_LIST)
+                after = api.check_updates()
+                self.assertTrue(after["ok"])
+                self.assertFalse(after["has_updates"])
+                self.assertEqual(after["to_download"], 0)
             finally:
                 httpd.shutdown()
                 httpd.server_close()

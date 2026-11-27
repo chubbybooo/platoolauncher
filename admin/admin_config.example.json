@@ -2,6 +2,10 @@
   "source_dir": "../modpack_source",
   "manifest_output": "../manifest.json",
   "base_url": "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/modpack_source",
+  "news": {
+    "title": "ยินดีต้อนรับสู่ Platoo Server!",
+    "body": "กดปุ่มอัปเดตม็อดเพื่อรับไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย"
+  },
   "sftp": {
     "host": "your.server.ip",
     "port": 22,
@@ -12,6 +16,7 @@
       "/world_nether",
       "/world_the_end"
     ],
-    "backup_dir": "../backups"
+    "backup_dir": "../backups",
+    "keep_backup_days": 2
   }
 }

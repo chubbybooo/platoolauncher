@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-26_19-53-58",
+  "version": "2026-11-27_21-23-05",
   "files": [
     {
       "path": "mods/BadOptimizations-2.4.1-1.21.1.jar",
@@ -242,6 +242,11 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/handson_delight-fabric-1.21.1-1.5.0.jar"
     },
     {
+      "path": "mods/handson_letsdo-fabric-1.21.1-1.2.0.jar",
+      "hash": "91c116163b5703d19b94b53cd46b99feee0c69192c611f1ca6bea17b1be133ba",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/handson_letsdo-fabric-1.21.1-1.2.0.jar"
+    },
+    {
       "path": "mods/homestyle-1.10.71-1.21.1-fabric.jar",
       "hash": "fd2c668eb730e42795f60b7d9eede0b950bc65f0222f922b1bb7262610261cca",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/homestyle-1.10.71-1.21.1-fabric.jar"
@@ -260,6 +265,11 @@
       "path": "mods/immersive_armors-1.7.6+1.21.1-fabric.jar",
       "hash": "33b2c6828579480bd778487bb1920d45284cffb3be6731fdee944ce9eebf135d",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/immersive_armors-1.7.6%2B1.21.1-fabric.jar"
+    },
+    {
+      "path": "mods/immersive_machinery-0.2.3+1.21.1-fabric.jar",
+      "hash": "66541bfb6e44a448778919941e41303ac15bb3336dfc4ed1faff5574e6282135",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/immersive_machinery-0.2.3%2B1.21.1-fabric.jar"
     },
     {
       "path": "mods/indium-1.0.35+mc1.21.jar",
@@ -522,6 +532,11 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/waystones-fabric-1.21.1-21.1.46.jar"
     },
     {
+      "path": "mods/wheelbarrow-fabric-2.0.0-1.21.1.jar",
+      "hash": "0e3f8ee89a1661ea7ddfe3c79603db99eaf94deaba9ad62ffc0d252e1c3e58e3",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/wheelbarrow-fabric-2.0.0-1.21.1.jar"
+    },
+    {
       "path": "mods/xaerominimap-fabric-1.21.1-26.6.0.jar",
       "hash": "86bdc4282a73ed55e6a4903a7ba65940a6aed20404f7ab7c96f8d94078accd1b",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/xaerominimap-fabric-1.21.1-26.6.0.jar"
@@ -541,5 +556,10 @@
       "hash": "6c317987df28922e227ab3ac4e39090460d99b965bcb9c8da8f9a4493b705d00",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/zoomify-2.15.2%2B1.21.1.jar"
     }
-  ]
+  ],
+  "news": {
+    "title": "ยินดีต้อนรับสู่ Platoo Server!",
+    "body": "กดปุ่มอัปเดตม็อดเพื่อรับไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย",
+    "date": "2026-11-27 21:23"
+  }
 }

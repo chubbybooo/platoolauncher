@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platoo Launcher</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg-app: #FFF9FB;
+      --bg-rail: #FFF1F6;
+      --bg-card: #FFFFFF;
+      --bg-soft: #FFF5F9;
+      --bg-input: #FFF7FA;
+      --border: #F4D6E2;
+      --border-strong: #EBBAD0;
+      --pink-400: #F472B6;
+      --pink-500: #EC4899;
+      --pink-600: #DB2777;
+      --pink-100: #FCE7F3;
+      --pink-700: #BE185D;
+      --text: #2D1F28;
+      --text-muted: #8A6E7D;
+      --success: #10B981;
+      --success-bg: #ECFDF5;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+      --shadow: 0 4px 18px rgba(236, 72, 153, 0.06);
+      --radius: 14px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-app: #18141A;
+      --bg-rail: #1F1922;
+      --bg-card: #27202B;
+      --bg-soft: #2E2533;
+      --bg-input: #1C161F;
+      --border: #3E3144;
+      --border-strong: #54415C;
+      --pink-400: #F472B6;
+      --pink-500: #EC4899;
+      --pink-600: #F9A8D4;
+      --pink-100: rgba(236, 72, 153, 0.18);
+      --pink-700: #F9A8D4;
+      --text: #F8EEF4;
+      --text-muted: #B69EAD;
+      --success: #34D399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --warn: #FBBF24;
+      --danger: #F87171;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', 'Segoe UI', 'Sarabun', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    :root[data-theme="dark"] .topbar { background: rgba(24, 20, 26, 0.88); }
+    :root[data-theme="dark"] .modpack-card {
+      background: linear-gradient(135deg, #27202B 0%, #322436 100%);
+    }
+    :root[data-theme="dark"] .slider { background-color: #4A394F; }
+    :root[data-theme="dark"] .news-banner {
+      background: linear-gradient(135deg, #9D174D, #EC4899);
+    }
+    :root[data-theme="dark"] .toast {
+      background: #F8EEF4;
+      color: #18141A;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 68px 1fr 272px;
+      grid-template-rows: 54px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Left Icon Rail */
+    .rail {
+      grid-row: 1 / 3;
+      grid-column: 1;
+      background: var(--bg-rail);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 8px;
+      position: relative;
+      z-index: 30;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0;
+      box-shadow: 0 6px 14px rgba(236, 72, 153, 0.28);
+      margin-bottom: 10px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand-logo img, .modpack-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-logo:hover { transform: scale(1.08) rotate(-4deg); }
+
+    .rail-divider {
+      width: 28px;
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .rail-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .rail-btn:hover {
+      background: rgba(244, 114, 182, 0.16);
+      color: var(--pink-600);
+      transform: scale(1.06);
+    }
+
+    .rail-btn:active { transform: scale(0.92); }
+
+    .rail-btn.active {
+      background: var(--bg-card);
+      color: var(--pink-500);
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.16);
+    }
+
+    .rail-btn.active::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      width: 4px;
+      height: 22px;
+      border-radius: 0 4px 4px 0;
+      background: var(--pink-500);
+      animation: barGrow 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .rail-btn[data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 56px;
+      top: 50%;
+      transform: translateY(-50%) translateX(-6px);
+      background: var(--text);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      box-shadow: 0 6px 16px rgba(45, 31, 40, 0.2);
+    }
+
+    .rail-btn[data-tip]:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .rail-spacer { flex: 1; }
+
+    /* Top Bar */
+    .topbar {
+      grid-row: 1;
+      grid-column: 2 / 4;
+      background: rgba(255, 249, 251, 0.85);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .breadcrumb-sep { color: var(--border-strong); }
+
+    .topbar-page {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pink-600);
+      background: var(--pink-100);
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .topbar-page.pop { animation: badgePop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-400);
+    }
+
+    .status-pill.syncing .status-dot {
+      background: var(--pink-500);
+      animation: pulse 1s infinite;
+    }
+
+    .status-pill.ready .status-dot { background: var(--success); }
+    .status-pill.error .status-dot { background: var(--danger); }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes barGrow {
+      from { transform: scaleY(0.2); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.88); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes progressShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+
+    @keyframes logIn {
+      from { opacity: 0; transform: translateX(-6px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes rippleOut {
+      to { transform: scale(3.2); opacity: 0; }
+    }
+
+    @keyframes sparkleFloat {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.7) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(120deg); }
+    }
+
+    /* Main Center Area */
+    .main-area {
+      grid-row: 2;
+      grid-column: 2;
+      overflow-y: auto;
+      padding: 22px 24px;
+    }
+
+    .view { display: none; flex-direction: column; gap: 18px; }
+    .view.active {
+      display: flex;
+      animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .view.active > * { animation: pageEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .view.active > *:nth-child(2) { animation-delay: 0.04s; }
+    .view.active > *:nth-child(3) { animation-delay: 0.08s; }
+
+    .section-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+
+    /* Hero Modpack Card (Jump in style) */
+    .modpack-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF3F8 100%);
+    }
+
+    .modpack-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .modpack-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #F9A8D4, #EC4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(236, 72, 153, 0.25);
+    }
+
+    .modpack-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modpack-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pill-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--pink-100);
+      color: var(--pink-700);
+    }
+
+    .modpack-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 390px;
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.28);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, opacity 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255,255,255,0.34), transparent);
+      transition: left 0.45s ease;
+      pointer-events: none;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+      box-shadow: 0 10px 22px rgba(236, 72, 153, 0.36);
+    }
+
+    .btn-primary:hover:not(:disabled)::after { left: 130%; }
+    .btn-primary:active:not(:disabled) { transform: scale(0.96); }
+
+    .btn-primary:disabled {
+      opacity: 0.68;
+      cursor: not-allowed;
+    }
+
+    .btn-primary .btn-spinner { display: none; animation: spin 0.8s linear infinite; }
+    .btn-primary.loading .btn-play-icon { display: none; }
+    .btn-primary.loading .btn-spinner { display: inline-flex; }
+
+    .btn-soft {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg-soft);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-soft:hover {
+      border-color: var(--pink-400);
+      background: var(--pink-100);
+      color: var(--pink-700);
+    }
+    .btn-soft:active { transform: scale(0.96); }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.48);
+      transform: scale(0);
+      animation: rippleOut 0.48s ease-out;
+      pointer-events: none;
+    }
+    .btn-soft .ripple { background: rgba(236, 72, 153, 0.22); }
+
+    /* Overview Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink-400);
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.1);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Progress & Activity */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .progress-pct {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink-600);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--pink-100);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink-400), var(--pink-500));
+      border-radius: 999px;
+      transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill.animating::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+      animation: progressShimmer 1.2s infinite ease-in-out;
+    }
+
+    .log-feed {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      height: 175px;
+      overflow-y: auto;
+      font-family: 'Prompt', 'Segoe UI', 'Sarabun', system-ui, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text);
+      user-select: text;
+    }
+
+    .log-line { animation: logIn 0.2s ease both; }
+    .log-line.ok { color: #059669; }
+    .log-line.del { color: #D97706; }
+    .log-line.err { color: #DC2626; }
+    .log-line.info { color: var(--text-muted); }
+
+    /* Mods View */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 190px;
+      position: relative;
+    }
+
+    .search-input, .input-field, .textarea-field {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input:focus, .input-field:focus, .textarea-field:focus {
+      border-color: var(--pink-400);
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.18);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--pink-500);
+      border-color: var(--pink-500);
+      color: #fff;
+    }
+
+    .mods-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mod-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .mod-row:hover {
+      border-color: var(--pink-400);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(236, 72, 153, 0.08);
+    }
+    .mod-row.disabled { opacity: 0.65; background: var(--bg-soft); }
+
+    .mod-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mod-jar-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--pink-100);
+      color: var(--pink-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mod-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .mod-size {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Pastel Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #E5D4DD;
+      transition: .2s;
+      border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    }
+    input:checked + .slider { background-color: var(--pink-500); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Settings Form */
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .textarea-field {
+      min-height: 130px;
+      resize: vertical;
+      font-family: 'Consolas', monospace;
+      font-size: 12.5px;
+    }
+
+    /* Right Panel (Modrinth Style) */
+    .right-panel {
+      grid-row: 2;
+      grid-column: 3;
+      background: var(--bg-rail);
+      border-left: 1px solid var(--border);
+      padding: 18px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .news-banner {
+      height: 76px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FBCFE8, #F472B6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .news-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .news-body {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+
+    .news-date {
+      font-size: 11px;
+      color: var(--pink-600);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(45, 31, 40, 0.25);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .sparkle-particle {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: sparkleFloat 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar Icon Rail -->
+    <aside class="rail">
+      <div class="brand-logo" title="Platoo Launcher">
+        <img src="icon.png" alt="Platoo" />
+      </div>
+
+      <button class="rail-btn active" data-page="home" data-tip="หน้าหลัก" onclick="switchPage('home')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+      </button>
+
+      <button class="rail-btn" data-page="mods" data-tip="รายการม็อด" onclick="switchPage('mods')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 2 9 4.5v11L12 22l-9-4.5v-11z"/>
+          <path d="M12 22V11.5"/>
+          <path d="m21 6.5-9 5-9-5"/>
+        </svg>
+      </button>
+
+      <button class="rail-btn" data-page="settings" data-tip="ตั้งค่า" onclick="switchPage('settings')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+
+      <div class="rail-spacer"></div>
+      <div class="rail-divider"></div>
+
+      <button class="rail-btn" id="btn-theme-toggle" data-tip="สลับธีม สว่าง / มืด" onclick="toggleTheme()">
+        <svg id="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+        <svg id="theme-icon-sun" style="display: none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
+      </button>
+
+      <button class="rail-btn" data-tip="เปิดโฟลเดอร์ .minecraft" onclick="openMinecraftFolder()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+      </button>
+    </aside>
+
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-title">Platoo Launcher</span>
+        <span class="breadcrumb-sep">/</span>
+        <span class="topbar-page" id="topbar-page-name">หน้าหลัก</span>
+      </div>
+      <div class="status-pill" id="top-status-pill">
+        <span class="status-dot"></span>
+        <span id="top-status-text">พร้อมใช้งาน</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- View 1: Home -->
+      <section class="view active" id="view-home">
+        <div>
+          <div class="section-heading">Jump in</div>
+          <div class="card modpack-card">
+            <div class="modpack-info">
+              <div class="modpack-icon">
+                <img src="icon.png" alt="Platoo Modpack" />
+              </div>
+              <div style="min-width: 0;">
+                <div class="modpack-title-row">
+                  <span class="modpack-title">Platoo Modpack</span>
+                  <span class="pill-badge" id="hero-version-badge">พร้อมซิงค์</span>
+                </div>
+                <div class="modpack-meta" id="hero-path-text">โฟลเดอร์เกม: -</div>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="btn-sync" onclick="startSync()">
+              <svg class="btn-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg class="btn-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+              </svg>
+              <span id="btn-sync-label">อัปเดตม็อด (Sync Mods)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">ม็อดที่ติดตั้ง</div>
+            <div class="stat-value" id="stat-mods-count">0 ไฟล์</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">ซิงค์ล่าสุด (Version)</div>
+            <div class="stat-value" id="stat-last-version">ยังไม่เคยซิงค์</div>
+          </div>
+          <div class="stat-card" style="cursor: pointer;" onclick="switchPage('settings')">
+            <div class="stat-label">ตั้งค่าตำแหน่งเกม</div>
+            <div class="stat-value" style="color: var(--pink-600); font-size: 13.5px;">แก้ไขโฟลเดอร์ →</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="progress-header">
+            <span class="progress-text" id="progress-status">พร้อมใช้งาน — กดปุ่ม 'อัปเดตม็อด' เพื่อตรวจสอบและดาวน์โหลด</span>
+            <span class="progress-pct" id="progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="log-feed" id="log-feed">
+            <div class="log-line info">พร้อมเชื่อมต่อ Platoo Modpack — กดปุ่ม 'อัปเดตม็อด' เพื่อตรวจสอบไฟล์ล่าสุด</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Mods -->
+      <section class="view" id="view-mods">
+        <div class="section-heading">
+          <span>รายการม็อดในเครื่อง (<span id="mods-total-badge">0</span>)</span>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-soft" onclick="openModsFolder()">เปิดโฟลเดอร์ mods</button>
+            <button class="btn-soft" onclick="refreshMods()">รีเฟรช</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <input class="search-input" id="mod-search" type="text" placeholder="ค้นหาชื่อม็อด (.jar)..." oninput="renderMods()" />
+          </div>
+          <div class="filter-pills">
+            <button class="filter-pill active" data-filter="all" onclick="setModFilter('all')">ทั้งหมด</button>
+            <button class="filter-pill" data-filter="enabled" onclick="setModFilter('enabled')">เปิดใช้งาน</button>
+            <button class="filter-pill" data-filter="disabled" onclick="setModFilter('disabled')">ปิดใช้งาน</button>
+          </div>
+        </div>
+
+        <div class="mods-list" id="mods-list"></div>
+      </section>
+
+      <!-- View 3: Settings -->
+      <section class="view" id="view-settings">
+        <div class="section-heading">ตั้งค่า Launcher</div>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label">ตำแหน่งโฟลเดอร์ .minecraft</label>
+            <div class="input-row">
+              <input class="input-field" id="cfg-mc-dir" type="text" />
+              <button class="btn-soft" onclick="browseMinecraftFolder()">เลือกโฟลเดอร์</button>
+              <button class="btn-soft" onclick="openMinecraftFolder()">เปิดโฟลเดอร์</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Manifest URL (ลิงก์รายการม็อดจาก GitHub)</label>
+            <input class="input-field" id="cfg-manifest-url" type="text" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ignore List (ไฟล์/โฟลเดอร์ที่ไม่ต้องการให้ถูกลบ — 1 บรรทัดต่อ 1 รายการ)</label>
+            <textarea class="textarea-field" id="cfg-ignore-list"></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button class="btn-primary" onclick="saveSettingsForm()">บันทึกการตั้งค่า</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Info & News Panel -->
+    <aside class="right-panel">
+      <div class="panel-card">
+        <div class="panel-title">สถานะการซิงค์</div>
+        <div style="font-size: 13px; color: var(--text); font-weight: 600;" id="panel-sync-state">พร้อมตรวจสอบอัปเดต</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;" id="panel-last-ver">เวอร์ชันล่าสุด: ยังไม่เคยซิงค์</div>
+        <button class="btn-soft" style="width: 100%; margin-top: 12px;" onclick="openMinecraftFolder()">เปิดโฟลเดอร์ .minecraft</button>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">ข่าวสารจากเซิร์ฟเวอร์</div>
+        <div class="news-banner">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+        </div>
+        <div class="news-title" id="news-title">ยินดีต้อนรับสู่ Platoo Server!</div>
+        <div class="news-body" id="news-body">กดปุ่มอัปเดตม็อดเพื่อดาวน์โหลดไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย</div>
+        <div class="news-date" id="news-date"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      settings: {},
+      mods: [],
+      filter: 'all',
+      isSyncing: false,
+    };
+
+    const pageTitles = {
+      home: 'หน้าหลัก',
+      mods: 'รายการม็อด',
+      settings: 'ตั้งค่า',
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function burstSparkles(anchorEl) {
+      if (!anchorEl) return;
+      const rect = anchorEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const colors = ['#F472B6', '#EC4899', '#FBCFE8', '#F9A8D4', '#FDE68A'];
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('span');
+        p.className = 'sparkle-particle';
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.35;
+        const dist = 36 + Math.random() * 44;
+        p.style.left = cx + 'px';
+        p.style.top = cy + 'px';
+        p.style.background = colors[i % colors.length];
+        p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--dy', Math.sin(angle) * dist - 14 + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 750);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-primary, .btn-soft');
+      if (!btn || btn.disabled) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 500);
+    });
+
+    function switchPage(pageKey) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const targetView = document.getElementById('view-' + pageKey);
+      void targetView.offsetWidth;
+      targetView.classList.add('active');
+
+      document.querySelectorAll('.rail-btn[data-page]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageKey);
+      });
+      const badge = document.getElementById('topbar-page-name');
+      badge.textContent = pageTitles[pageKey] || pageKey;
+      badge.classList.remove('pop');
+      void badge.offsetWidth;
+      badge.classList.add('pop');
+      if (pageKey === 'mods') refreshMods();
+    }
+
+    function formatSize(bytes) {
+      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return bytes + ' B';
+    }
+
+    function applyStateToUI(data) {
+      state.settings = data.settings || {};
+      state.mods = data.mods || [];
+
+      const mcDir = state.settings.minecraft_dir || '';
+      const lastVer = state.settings.last_version || 'ยังไม่เคยซิงค์';
+
+      document.getElementById('hero-path-text').textContent = 'โฟลเดอร์เกม: ' + (mcDir || '-');
+      document.getElementById('stat-mods-count').textContent = state.mods.length + ' ไฟล์';
+      document.getElementById('stat-last-version').textContent = lastVer;
+      document.getElementById('panel-last-ver').textContent = 'เวอร์ชันล่าสุด: ' + lastVer;
+      document.getElementById('hero-version-badge').textContent = state.settings.last_version ? 'v ' + state.settings.last_version : 'พร้อมซิงค์';
+
+      document.getElementById('cfg-mc-dir').value = mcDir;
+      document.getElementById('cfg-manifest-url').value = state.settings.manifest_url || '';
+      document.getElementById('cfg-ignore-list').value = (state.settings.ignore_list || []).join('\n');
+
+      renderMods();
+    }
+
+    function applyNews(news) {
+      if (!news) return;
+      if (news.title) document.getElementById('news-title').textContent = news.title;
+      if (news.body) document.getElementById('news-body').textContent = news.body;
+      if (news.date) document.getElementById('news-date').textContent = 'อัปเดตเมื่อ: ' + news.date;
+    }
+
+    function setTopStatus(mode, text) {
+      const pill = document.getElementById('top-status-pill');
+      pill.className = 'status-pill ' + (mode || '');
+      document.getElementById('top-status-text').textContent = text;
+      document.getElementById('panel-sync-state').textContent = text;
+    }
+
+    function appendLog(msg) {
+      const feed = document.getElementById('log-feed');
+      const div = document.createElement('div');
+      div.className = 'log-line ' + (
+        msg.startsWith('[OK]') ? 'ok' :
+        msg.startsWith('[DEL]') ? 'del' :
+        msg.startsWith('[ERROR]') || msg.startsWith('[FATAL]') ? 'err' : 'info'
+      );
+      div.textContent = msg;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function setModFilter(filter) {
+      state.filter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderMods();
+    }
+
+    function renderMods() {
+      const listEl = document.getElementById('mods-list');
+      const query = (document.getElementById('mod-search').value || '').trim().toLowerCase();
+      document.getElementById('mods-total-badge').textContent = state.mods.length;
+
+      const filtered = state.mods.filter(mod => {
+        if (query && !mod.name.toLowerCase().includes(query)) return false;
+        if (state.filter === 'enabled' && !mod.enabled) return false;
+        if (state.filter === 'disabled' && mod.enabled) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">${state.mods.length ? 'ไม่พบม็อดที่ตรงกับตัวกรอง' : 'ยังไม่มีไฟล์ม็อดในโฟลเดอร์ .minecraft/mods'}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      filtered.forEach(mod => {
+        const row = document.createElement('div');
+        row.className = 'mod-row' + (mod.enabled ? '' : ' disabled');
+
+        const left = document.createElement('div');
+        left.className = 'mod-row-left';
+
+        const badge = document.createElement('div');
+        badge.className = 'mod-jar-badge';
+        badge.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 4.5v11L12 22l-9-4.5v-11z"/></svg>`;
+
+        const textWrap = document.createElement('div');
+        textWrap.style.minWidth = '0';
+        const nameEl = document.createElement('div');
+        nameEl.className = 'mod-name';
+        nameEl.textContent = mod.name;
+        const sizeEl = document.createElement('div');
+        sizeEl.className = 'mod-size';
+        sizeEl.textContent = formatSize(mod.size) + (mod.enabled ? ' • เปิดใช้งาน' : ' • ปิดใช้งาน');
+        textWrap.append(nameEl, sizeEl);
+
+        left.append(badge, textWrap);
+
+        const toggleLabel = document.createElement('label');
+        toggleLabel.className = 'switch';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = !!mod.enabled;
+        checkbox.onchange = () => toggleMod(mod.name);
+        const slider = document.createElement('span');
+        slider.className = 'slider';
+        toggleLabel.append(checkbox, slider);
+
+        row.append(left, toggleLabel);
+        listEl.appendChild(row);
+      });
+    }
+
+    async function refreshMods() {
+      const mods = await window.pywebview.api.refresh_mods();
+      state.mods = mods;
+      document.getElementById('stat-mods-count').textContent = mods.length + ' ไฟล์';
+      renderMods();
+    }
+
+    async function toggleMod(filename) {
+      try {
+        const res = await window.pywebview.api.toggle_mod(filename);
+        state.mods = res.mods;
+        document.getElementById('stat-mods-count').textContent = state.mods.length + ' ไฟล์';
+        renderMods();
+        showToast((res.toggled.enabled ? 'เปิดใช้งาน ' : 'ปิดใช้งาน ') + res.toggled.name);
+      } catch (err) {
+        showToast('เปลี่ยนสถานะไม่สำเร็จ: ' + err);
+        refreshMods();
+      }
+    }
+
+    async function browseMinecraftFolder() {
+      const res = await window.pywebview.api.browse_minecraft_dir();
+      if (res.selected) {
+        state.settings.minecraft_dir = res.minecraft_dir;
+        state.mods = res.mods || [];
+        applyStateToUI({ settings: state.settings, mods: state.mods });
+        showToast('บันทึกโฟลเดอร์ .minecraft แล้ว');
+      }
+    }
+
+    async function openMinecraftFolder() {
+      await window.pywebview.api.open_minecraft_dir();
+    }
+
+    async function openModsFolder() {
+      await window.pywebview.api.open_mods_dir();
+    }
+
+    async function saveSettingsForm() {
+      const mcDir = document.getElementById('cfg-mc-dir').value;
+      const url = document.getElementById('cfg-manifest-url').value;
+      const ignoreLines = document.getElementById('cfg-ignore-list').value.split(/\r?\n/);
+      const res = await window.pywebview.api.save_config(mcDir, url, ignoreLines);
+      applyStateToUI(res);
+      showToast('บันทึกการตั้งค่าเรียบร้อยแล้ว');
+      checkRemoteUpdates();
+    }
+
+    async function startSync() {
+      if (state.isSyncing) return;
+      const btn = document.getElementById('btn-sync');
+      const res = await window.pywebview.api.start_sync();
+      if (!res.started) {
+        showToast(res.error || 'ไม่สามารถเริ่มซิงค์ได้');
+        return;
+      }
+
+      state.isSyncing = true;
+      btn.disabled = true;
+      btn.classList.add('loading');
+      document.getElementById('btn-sync-label').textContent = 'กำลังอัปเดต...';
+      document.getElementById('log-feed').innerHTML = '';
+      const fillEl = document.getElementById('progress-fill');
+      fillEl.style.width = '0%';
+      fillEl.classList.add('animating');
+      document.getElementById('progress-pct').textContent = '0%';
+      document.getElementById('progress-status').textContent = 'กำลังเชื่อมต่อและตรวจสอบไฟล์...';
+      setTopStatus('syncing', 'กำลังซิงค์...');
+    }
+
+    window.onSyncLog = function(payload) {
+      appendLog(payload.message);
+    };
+
+    window.onSyncProgress = function(payload) {
+      const pct = payload.total > 0 ? Math.min(100, Math.round((payload.done / payload.total) * 100)) : 100;
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-pct').textContent = pct + '%';
+      document.getElementById('progress-status').textContent = `กำลังดำเนินการ (${payload.done}/${payload.total}): ${payload.file}`;
+    };
+
+    window.onSyncDone = function(payload) {
+      state.isSyncing = false;
+      const btn = document.getElementById('btn-sync');
+      btn.disabled = false;
+      btn.classList.remove('loading');
+      document.getElementById('btn-sync-label').textContent = 'อัปเดตม็อด (Sync Mods)';
+      const fillEl = document.getElementById('progress-fill');
+      fillEl.classList.remove('animating');
+
+      if (!payload.ok) {
+        setTopStatus('error', 'เกิดข้อผิดพลาด');
+        document.getElementById('progress-status').textContent = 'อัปเดตไม่สำเร็จ';
+        appendLog('[FATAL] ' + payload.error);
+        showToast('เกิดข้อผิดพลาดในการซิงค์');
+        return;
+      }
+
+      fillEl.style.width = '100%';
+      document.getElementById('progress-pct').textContent = '100%';
+
+      if (payload.mods || payload.settings) {
+        applyStateToUI({ settings: payload.settings || state.settings, mods: payload.mods || state.mods });
+      }
+      const summary = payload.summary;
+      if (summary.news) applyNews(summary.news);
+
+      if (summary.errors && summary.errors.length > 0) {
+        setTopStatus('error', `เสร็จสิ้น (ผิดพลาด ${summary.errors.length})`);
+        document.getElementById('progress-status').textContent = `ซิงค์เสร็จสิ้น (มีข้อผิดพลาด ${summary.errors.length} ไฟล์)`;
+        showToast('ซิงค์เสร็จสิ้น แต่มีบางไฟล์ผิดพลาด');
+      } else {
+        setTopStatus('ready', 'อัปเดตล่าสุดแล้ว');
+        document.getElementById('progress-status').textContent = `อัปเดตเสร็จสมบูรณ์! (โหลด ${summary.downloaded}, ตรงกัน ${summary.up_to_date}, ลบ ${summary.deleted})`;
+        burstSparkles(btn);
+        showToast('อัปเดต Modpack เสร็จสมบูรณ์!');
+      }
+    };
+
+    function applyTheme(theme) {
+      const mode = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', mode);
+      try { localStorage.setItem('platoo_client_theme', mode); } catch (_) {}
+      const moon = document.getElementById('theme-icon-moon');
+      const sun = document.getElementById('theme-icon-sun');
+      if (moon && sun) {
+        moon.style.display = mode === 'dark' ? 'none' : 'block';
+        sun.style.display = mode === 'dark' ? 'block' : 'none';
+      }
+      state.settings.theme = mode;
+    }
+
+    async function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        await window.pywebview.api.set_theme(next);
+      } catch (_) {}
+      showToast(next === 'dark' ? 'เปลี่ยนเป็นธีม Dark Pink แล้ว' : 'เปลี่ยนเป็นธีม Light Pastel Pink แล้ว');
+    }
+
+    async function checkRemoteUpdates() {
+      try {
+        setTopStatus('syncing', 'กำลังเช็กอัปเดต...');
+        const info = await window.pywebview.api.check_updates();
+        if (!info.ok) {
+          setTopStatus('', 'พร้อมใช้งาน');
+          return;
+        }
+        if (info.news) applyNews(info.news);
+
+        const badge = document.getElementById('hero-version-badge');
+        if (info.has_updates) {
+          const parts = [];
+          if (info.to_download > 0) parts.push(`โหลด ${info.to_download}`);
+          if (info.to_delete > 0) parts.push(`ลบ ${info.to_delete}`);
+          const detail = parts.join(' / ');
+          badge.textContent = `มีอัปเดตใหม่ (${detail})`;
+          setTopStatus('', `มีอัปเดตใหม่ (${detail})`);
+          document.getElementById('progress-status').textContent = `พบไฟล์ต้องอัปเดตใหม่ (${detail} ไฟล์) — กด 'อัปเดตม็อด' ได้เลย`;
+        } else {
+          badge.textContent = info.remote_version ? `ล่าสุดแล้ว (v ${info.remote_version})` : 'อัปเดตล่าสุดแล้ว ✓';
+          setTopStatus('ready', 'อัปเดตล่าสุดแล้ว');
+        }
+      } catch (_) {
+        setTopStatus('', 'พร้อมใช้งาน');
+      }
+    }
+
+    async function initApp() {
+      if (window.__platooInit) return;
+      window.__platooInit = true;
+      try {
+        const cached = localStorage.getItem('platoo_client_theme');
+        if (cached) applyTheme(cached);
+      } catch (_) {}
+      const initial = await window.pywebview.api.get_state();
+      applyStateToUI(initial);
+      applyTheme((initial.settings && initial.settings.theme) || 'light');
+      checkRemoteUpdates();
+    }
+
+    window.addEventListener('pywebviewready', initApp);
+    if (window.pywebview && window.pywebview.api) {
+      initApp();
+    }
+  </script>
+</body>
+</html>
