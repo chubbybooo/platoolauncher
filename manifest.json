@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-27_21-23-05",
+  "version": "2026-11-28_19-26-16",
   "files": [
     {
       "path": "mods/BadOptimizations-2.4.1-1.21.1.jar",
@@ -152,9 +152,9 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/delightlib-26.05.18-1.21-fabric.jar"
     },
     {
-      "path": "mods/diegesis-fabric-1.21.1-1.0.0-beta.10.jar",
-      "hash": "bcb770b94a476145b88980cdb009e39f2a6670c4256bbc1cd1eaf083d2697f27",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/diegesis-fabric-1.21.1-1.0.0-beta.10.jar"
+      "path": "mods/diegesis-fabric-1.21.1-1.0.0-beta.19.4.jar",
+      "hash": "1adb0412e5a8abb168631374db9443b4b65ea573270e3965dbf310b9e6289376",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/diegesis-fabric-1.21.1-1.0.0-beta.19.4.jar"
     },
     {
       "path": "mods/display-delight-1.6.1-mc1.21.1.jar",
@@ -560,6 +560,6 @@
   "news": {
     "title": "ยินดีต้อนรับสู่ Platoo Server!",
     "body": "กดปุ่มอัปเดตม็อดเพื่อรับไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย",
-    "date": "2026-11-27 21:23"
+    "date": "2026-11-28 19:26"
   }
 }
