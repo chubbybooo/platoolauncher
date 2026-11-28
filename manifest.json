@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-28_19-26-16",
+  "version": "2026-11-28_21-32-48",
   "files": [
     {
       "path": "mods/BadOptimizations-2.4.1-1.21.1.jar",
@@ -142,6 +142,11 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/continuity-3.0.0%2B1.21.jar"
     },
     {
+      "path": "mods/coolrain-1.4.0-1.21.1.jar",
+      "hash": "6f33ffa4bda06d7ebbd94917c3989020e73440e71880f179e282bbdcd9d3f21a",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/coolrain-1.4.0-1.21.1.jar"
+    },
+    {
       "path": "mods/crittersandcompanions-fabric-1.21.1-2.7.0.jar",
       "hash": "02f91e85b53cff8da257d74f3924f42f9ca44238d8a4c04d226470581c476341",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/crittersandcompanions-fabric-1.21.1-2.7.0.jar"
@@ -165,6 +170,11 @@
       "path": "mods/dynamic-fps-3.11.4+minecraft-1.21.0-fabric.jar",
       "hash": "f66b13835282603bd6f8902faa5142e1311bb6393496b04a5df7008415b2fdf8",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/dynamic-fps-3.11.4%2Bminecraft-1.21.0-fabric.jar"
+    },
+    {
+      "path": "mods/dynamicsurroundings-neoforge-1.21.1-0.4.9.jar",
+      "hash": "f66eb89c12b366ab9cf44007e59876c56c115766fd0a961d32fa439dd0998f84",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/dynamicsurroundings-neoforge-1.21.1-0.4.9.jar"
     },
     {
       "path": "mods/easy_mob_farm-fabric-1.21.1-11.1.0.jar",
@@ -307,9 +317,39 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/lambdynamiclights-4.8.11%2B1.21.1.jar"
     },
     {
+      "path": "mods/letsdo-API-fabric-1.3.0-beta-release-fabric.jar",
+      "hash": "f9e6e581403550ce963bf34142a35fabc28500393a98d5fd19755b33cd441712",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-API-fabric-1.3.0-beta-release-fabric.jar"
+    },
+    {
+      "path": "mods/letsdo-bakery-fabric-2.1.12.jar",
+      "hash": "14eeca869943c372c11400f2e2715c4b4850855a681ffa452bc9bb083477a1a3",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-bakery-fabric-2.1.12.jar"
+    },
+    {
       "path": "mods/letsdo-beachparty-fabric-2.1.5.jar",
       "hash": "36d85456d2df3d563698258a982fcfeb24e3660160b00f1dc846120ca9ffab0d",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-beachparty-fabric-2.1.5.jar"
+    },
+    {
+      "path": "mods/letsdo-brewery-neoforge-2.1.14.jar",
+      "hash": "334c3e5dbb2a928fa072794915faa183864cd85eb004311d202b83a1516a16fa",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-brewery-neoforge-2.1.14.jar"
+    },
+    {
+      "path": "mods/letsdo-candlelight-fabric-2.1.16.jar",
+      "hash": "f849ca35039c229d8875b6abc557c953ce193df95c661d7f89c4e8cee52b0b6e",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-candlelight-fabric-2.1.16.jar"
+    },
+    {
+      "path": "mods/letsdo-farm_and_charm-fabric-1.1.30.jar",
+      "hash": "86f5642876ff7f464a782a98505a0855a0facd034b90f1ee2fb90b624e6a5a3d",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-farm_and_charm-fabric-1.1.30.jar"
+    },
+    {
+      "path": "mods/letsdo-foundation-fabric-1.1.0.jar",
+      "hash": "84f9f0633c66bf3825f203a2b57920e4632759010cb31a0acc9d76a040b48976",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-foundation-fabric-1.1.0.jar"
     },
     {
       "path": "mods/letsdo-furniture-fabric-1.1.10.jar",
@@ -320,6 +360,16 @@
       "path": "mods/letsdo-herbalbrews-fabric-1.1.4.jar",
       "hash": "474b7872828fb8484ff54f124351b1f42da8b67d65c6cfeebe17ddffc6227154",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-herbalbrews-fabric-1.1.4.jar"
+    },
+    {
+      "path": "mods/letsdo-vinery-fabric-1.5.6.jar",
+      "hash": "e944a4af4e9c8973c611c5fd517972f031971109ec3959441d775a80025b1d4b",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-vinery-fabric-1.5.6.jar"
+    },
+    {
+      "path": "mods/letsdo-wildernature-neoforge-1.1.9.jar",
+      "hash": "25df5918730b35e3d76defa63fc0c1d815811edabcbf5a9257935ad692403768",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-wildernature-neoforge-1.1.9.jar"
     },
     {
       "path": "mods/libIPN-fabric-1.21.1-6.6.3.jar",
@@ -462,6 +512,11 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/sound-physics-remastered-fabric-1.21.1-1.5.2.jar"
     },
     {
+      "path": "mods/sounds-2.4.22+lts+1.21.1-fabric.jar",
+      "hash": "d19cea5eb52c5b4ce400fe6cec275d53f6f7ced0f674453152f6343b68bbd5c6",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/sounds-2.4.22%2Blts%2B1.21.1-fabric.jar"
+    },
+    {
       "path": "mods/stackedblocks-25.02.13-1.21-fabric.jar",
       "hash": "9a7fde2b7058247b9c40cc17b359f6d4a5bdc3ec5b859f9fd373cb85351d53bc",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/stackedblocks-25.02.13-1.21-fabric.jar"
@@ -560,6 +615,6 @@
   "news": {
     "title": "ยินดีต้อนรับสู่ Platoo Server!",
     "body": "กดปุ่มอัปเดตม็อดเพื่อรับไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย",
-    "date": "2026-11-28 19:26"
+    "date": "2026-11-28 21:32"
   }
 }
