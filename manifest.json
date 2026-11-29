@@ -1,6 +1,11 @@
 {
-  "version": "2026-11-28_22-22-58",
+  "version": "2026-11-29_11-43-51",
   "files": [
+    {
+      "path": "mods/AmbientSounds_FABRIC_v6.3.11_mc1.21.1.jar",
+      "hash": "8ddd5faafa0a66edb2f52205eaaa1a21332719c5b98ce6851a756f6b6856fba8",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/AmbientSounds_FABRIC_v6.3.11_mc1.21.1.jar"
+    },
     {
       "path": "mods/BadOptimizations-2.4.1-1.21.1.jar",
       "hash": "22e2467892d3706f43d1cf2aa637785bb8601c20b0098a82ab956e6a8fc4d2ba",
@@ -10,6 +15,11 @@
       "path": "mods/BiomesOPlenty-fabric-1.21.1-21.1.0.14.jar",
       "hash": "12b70618d74324fda96e8ae051c99ea56ceba192e3edbfc7d39e87aceac7199c",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/BiomesOPlenty-fabric-1.21.1-21.1.0.14.jar"
+    },
+    {
+      "path": "mods/CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar",
+      "hash": "810f00498accd2e95ff2263055b1e86c7ef1e93ab778cdc48eb91e7113b1e2ba",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar"
     },
     {
       "path": "mods/EuphoriaPatcher-1.11.1-r5.10-fabric.jar",
@@ -65,6 +75,11 @@
       "path": "mods/MutantsZombies-1.3.2-Fabric-mc1.21.jar",
       "hash": "24c69faf8ddea09f6e27dc106f1e4b8b0f574004772e5a81f6804dba45d62758",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/MutantsZombies-1.3.2-Fabric-mc1.21.jar"
+    },
+    {
+      "path": "mods/SereneSeasons-fabric-1.21.1-10.1.0.9.jar",
+      "hash": "66ea772b78eb700801fa80e9e090a320f3a1ed38f4899ce237d9481e324aa1b8",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/SereneSeasons-fabric-1.21.1-10.1.0.9.jar"
     },
     {
       "path": "mods/TerraBlender-fabric-1.21.1-4.1.0.8.jar",
@@ -230,6 +245,11 @@
       "path": "mods/geckolib-fabric-1.21.1-4.9.3.jar",
       "hash": "70186c70660e8de6c58f5b28625f71ae9e80eb0ad81b5d47b62fd5809bef2ee0",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/geckolib-fabric-1.21.1-4.9.3.jar"
+    },
+    {
+      "path": "mods/ghost_villager-fabric-1.0.0+1.21.jar",
+      "hash": "a6004eb58562d47d80246f89e96ac4bdbc018e7ef2c9c438d754336572c17148",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/ghost_villager-fabric-1.0.0%2B1.21.jar"
     },
     {
       "path": "mods/gliders-1.21.1-fabric-1.1.8.jar",
@@ -457,6 +477,11 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/placeholder-api-2.4.2%2B1.21.jar"
     },
     {
+      "path": "mods/polymorph-fabric-1.2.0+1.21.1.jar",
+      "hash": "2af208a84aa27333210dc5a5a8fee06826be8688589d0dcadaa7904c5e6f88dd",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/polymorph-fabric-1.2.0%2B1.21.1.jar"
+    },
+    {
       "path": "mods/promenade-fabric-6.0.1.jar",
       "hash": "447b8fcafe8a711cb7a1730fa9b3207546e242b2745d0fe9719df2b542bd7d23",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/promenade-fabric-6.0.1.jar"
@@ -497,6 +522,16 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/rusticdelight-fabric-1.21.1-1.7.1.jar"
     },
     {
+      "path": "mods/seasonal_lets_do-fabric-1.5.0+1.21.jar",
+      "hash": "be6131fe5e9745b22c3635b2cc21255bf9fe6f0994ec801aef1fd32824fd58d3",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/seasonal_lets_do-fabric-1.5.0%2B1.21.jar"
+    },
+    {
+      "path": "mods/skin_changer-fabric-1.21-0.9.2.jar",
+      "hash": "5b63a4cb755c3e0c2e05a7b440ad88643aa1029dae5eb19462d4b0d945ce817a",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/skin_changer-fabric-1.21-0.9.2.jar"
+    },
+    {
       "path": "mods/smoothloadingscreen-1.0.12-1.21-1.21.1.jar",
       "hash": "7f0daaed82ce5f273d884fda4f2446c79e7f5b03720b67744f13c2a92ef24bed",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/smoothloadingscreen-1.0.12-1.21-1.21.1.jar"
@@ -532,6 +567,11 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/stackedblocksfarmersdelight-25.02.13-1.21-fabric.jar"
     },
     {
+      "path": "mods/stardewdelight-fabric-1.21.1-1.0.0.jar",
+      "hash": "1abb179383b3a24708c71c38fb10ec3cc91eec2e4f8f9e31a43e876550a8b00c",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/stardewdelight-fabric-1.21.1-1.0.0.jar"
+    },
+    {
       "path": "mods/storagedelight-26.07.01-1.21-fabric.jar",
       "hash": "f7775019fba090877a5be577cb887ad80331bee0e6e2cd47ef6c8e9ec6f53fb2",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/storagedelight-26.07.01-1.21-fabric.jar"
@@ -557,9 +597,24 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/timber_tales-fabric-mc1.21.1-1.1.4.jar"
     },
     {
+      "path": "mods/tonicore-fabric-1.21.1-1.0.0.jar",
+      "hash": "4e5f6f8c22dba9c9fefbfdb5774c3aeebf038070435f0f978ff30af16f570e30",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/tonicore-fabric-1.21.1-1.0.0.jar"
+    },
+    {
+      "path": "mods/toniweaponry-1.2.0-fabric-1.21.1.jar",
+      "hash": "52085f305ab3612fbcbcc7ad5390fb7b3afd016094813d5e5f1a53903b2c7f65",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/toniweaponry-1.2.0-fabric-1.21.1.jar"
+    },
+    {
       "path": "mods/too_many_bows-fabric-1.21.1-4.1.1.jar",
       "hash": "7effb44a50d1d90d247f97edba0a6b4d385d5411d2856a5d1503553e4586aa6b",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/too_many_bows-fabric-1.21.1-4.1.1.jar"
+    },
+    {
+      "path": "mods/travelers_lantern-0.3.0-1.21.1-fabric.jar",
+      "hash": "d88ea7264608243023e3794f0ed04f6ca1eded72dc913f061aaa573beb37e3d4",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/travelers_lantern-0.3.0-1.21.1-fabric.jar"
     },
     {
       "path": "mods/travelersbackpack-fabric-1.21.1-10.1.40.jar",
@@ -620,6 +675,6 @@
   "news": {
     "title": "ยินดีต้อนรับสู่ Platoo Server!",
     "body": "กดปุ่มอัปเดตม็อดเพื่อรับไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย",
-    "date": "2026-11-28 22:22"
+    "date": "2026-11-29 11:43"
   }
 }
