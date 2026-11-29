@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-29_20-47-25",
+  "version": "2026-11-29_21-08-30",
   "files": [
     {
       "path": "mods/AmbientSounds_FABRIC_v6.3.11_mc1.21.1.jar",
@@ -25,11 +25,6 @@
       "path": "mods/CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar",
       "hash": "810f00498accd2e95ff2263055b1e86c7ef1e93ab778cdc48eb91e7113b1e2ba",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar"
-    },
-    {
-      "path": "mods/CreeperOverhaul-fabric-1.21.1-4.0.6.jar",
-      "hash": "45ea8ca85ea5926484347de7289ceeeff3e79c6f16b4b04f98ffebf2e484b5a6",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/CreeperOverhaul-fabric-1.21.1-4.0.6.jar"
     },
     {
       "path": "mods/EuphoriaPatcher-1.11.1-r5.10-fabric.jar",
@@ -85,11 +80,6 @@
       "path": "mods/MutantsZombies-1.3.2-Fabric-mc1.21.jar",
       "hash": "24c69faf8ddea09f6e27dc106f1e4b8b0f574004772e5a81f6804dba45d62758",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/MutantsZombies-1.3.2-Fabric-mc1.21.jar"
-    },
-    {
-      "path": "mods/SereneSeasons-fabric-1.21.1-10.1.0.9.jar",
-      "hash": "66ea772b78eb700801fa80e9e090a320f3a1ed38f4899ce237d9481e324aa1b8",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/SereneSeasons-fabric-1.21.1-10.1.0.9.jar"
     },
     {
       "path": "mods/TerraBlender-fabric-1.21.1-4.1.0.8.jar",
@@ -227,11 +217,6 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/fabric-api-0.116.18%2B1.21.1.jar"
     },
     {
-      "path": "mods/fabric-ctov-1.21.1-3.6.4.jar",
-      "hash": "95d33d03c5a2219db4c73c63cf45051a3909063a1f88b01b745ad6f21186d937",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/fabric-ctov-1.21.1-3.6.4.jar"
-    },
-    {
       "path": "mods/fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
       "hash": "fbdbf5286ab9d65fedb49e6e01c15e338ae303eb7b9d8c7423d0a9bcfe526ef9",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar"
@@ -255,11 +240,6 @@
       "path": "mods/flora-1.0.4-1.21.1.jar",
       "hash": "91bbcbe8b12c7d70a7b5b233c7c96065fe315ebcbf3dfe188353200f86319613",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/flora-1.0.4-1.21.1.jar"
-    },
-    {
-      "path": "mods/fragmentum-5.4.0+1.21.1-fabric.jar",
-      "hash": "8e006da47e01dad1201177af4d8d0e7e6f1c9362d4bb7ba8631230d1eb1b52ae",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/fragmentum-5.4.0%2B1.21.1-fabric.jar"
     },
     {
       "path": "mods/framework-fabric-1.21.1-0.13.11.jar",
@@ -320,11 +300,6 @@
       "path": "mods/immersive_armors-1.7.6+1.21.1-fabric.jar",
       "hash": "33b2c6828579480bd778487bb1920d45284cffb3be6731fdee944ce9eebf135d",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/immersive_armors-1.7.6%2B1.21.1-fabric.jar"
-    },
-    {
-      "path": "mods/immersive_furniture-fabric-0.5.0-1.21.1.jar",
-      "hash": "35e8e8c5a53fd487e1ff7f7f596e9f82230b766bc86019be4dcc3b0a6106ea7a",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/immersive_furniture-fabric-0.5.0-1.21.1.jar"
     },
     {
       "path": "mods/immersive_machinery-0.2.3+1.21.1-fabric.jar",
@@ -517,11 +492,6 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/nightlights-fabric-1.3.0.jar"
     },
     {
-      "path": "mods/obscure_tooltips-fabric-1.21.1-4.2.5.jar",
-      "hash": "48670c1507e100744cc22b7b02eaac154de5288dbed21375b3d2ff2635ee45f9",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/obscure_tooltips-fabric-1.21.1-4.2.5.jar"
-    },
-    {
       "path": "mods/owo-lib-0.13.0-alpha.15+1.21.jar",
       "hash": "bf14fd85d3d360e5c1f8e4e2294a8b2ee5c0baf7f3788160473b6d217ef3816f",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/owo-lib-0.13.0-alpha.15%2B1.21.jar"
@@ -585,11 +555,6 @@
       "path": "mods/rusticdelight-fabric-1.21.1-1.7.1.jar",
       "hash": "95ef623b2196f859010bd36aedc9c5ab55c16987cfe974e280c728487e8ff692",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/rusticdelight-fabric-1.21.1-1.7.1.jar"
-    },
-    {
-      "path": "mods/seasonal_lets_do-fabric-1.5.0+1.21.jar",
-      "hash": "be6131fe5e9745b22c3635b2cc21255bf9fe6f0994ec801aef1fd32824fd58d3",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/seasonal_lets_do-fabric-1.5.0%2B1.21.jar"
     },
     {
       "path": "mods/skin_changer-fabric-1.21-0.9.2.jar",
@@ -692,11 +657,6 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/trinkets-3.10.0.jar"
     },
     {
-      "path": "mods/twilightdelight-3.2.10.jar",
-      "hash": "9d86f87f88ec74b3d7c5c723a7d78f910c31c2f98ae63ef6491ce8522f1913d0",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/twilightdelight-3.2.10.jar"
-    },
-    {
       "path": "mods/twilightforest-fabric-1.21.1-4.8.796.jar",
       "hash": "468c92b0186bda023ce701368afc3d6143fade4f5d3aad8691dbbf72fbb18f61",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/twilightforest-fabric-1.21.1-4.8.796.jar"
@@ -745,6 +705,6 @@
   "news": {
     "title": "ยินดีต้อนรับสู่ Platoo Server!",
     "body": "กดปุ่มอัปเดตม็อดเพื่อรับไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย",
-    "date": "2026-11-29 20:47"
+    "date": "2026-11-29 21:08"
   }
 }
