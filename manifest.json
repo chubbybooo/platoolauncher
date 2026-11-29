@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-29_20-45-50",
+  "version": "2026-11-29_20-47-25",
   "files": [
     {
       "path": "mods/AmbientSounds_FABRIC_v6.3.11_mc1.21.1.jar",
@@ -255,6 +255,11 @@
       "path": "mods/flora-1.0.4-1.21.1.jar",
       "hash": "91bbcbe8b12c7d70a7b5b233c7c96065fe315ebcbf3dfe188353200f86319613",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/flora-1.0.4-1.21.1.jar"
+    },
+    {
+      "path": "mods/fragmentum-5.4.0+1.21.1-fabric.jar",
+      "hash": "8e006da47e01dad1201177af4d8d0e7e6f1c9362d4bb7ba8631230d1eb1b52ae",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/fragmentum-5.4.0%2B1.21.1-fabric.jar"
     },
     {
       "path": "mods/framework-fabric-1.21.1-0.13.11.jar",
@@ -740,6 +745,6 @@
   "news": {
     "title": "ยินดีต้อนรับสู่ Platoo Server!",
     "body": "กดปุ่มอัปเดตม็อดเพื่อรับไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย",
-    "date": "2026-11-29 20:45"
+    "date": "2026-11-29 20:47"
   }
 }
