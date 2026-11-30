@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-30_19-47-21",
+  "version": "2026-11-30_21-24-46",
   "files": [
     {
       "path": "mods/AmbientSounds_FABRIC_v6.3.11_mc1.21.1.jar",
@@ -292,6 +292,11 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/immersive_machinery-0.2.3%2B1.21.1-fabric.jar"
     },
     {
+      "path": "mods/iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
+      "hash": "0ceb694040b4628bf3fa02286cfe5f0db833195669ab07f8caa4001359763eff",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar"
+    },
+    {
       "path": "mods/jei-1.21.1-fabric-19.64.0.455.jar",
       "hash": "1bc14659d8cf0cd9de801f56947950521134b25eb37725ce3ea94797b9165745",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/jei-1.21.1-fabric-19.64.0.455.jar"
@@ -502,6 +507,16 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/skin_changer-fabric-1.21-0.9.2.jar"
     },
     {
+      "path": "mods/sodium-extra-fabric-0.9.5+mc1.21.1.jar",
+      "hash": "ca02f490cf28be9077078f5145d39f1415d2e6ba67acc6c037ad49009d10a7b0",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/sodium-extra-fabric-0.9.5%2Bmc1.21.1.jar"
+    },
+    {
+      "path": "mods/sodium-fabric-0.8.13+mc1.21.1.jar",
+      "hash": "3d43c14985a4deb19c654aad3393b454cf57e1ebcbba86c4ae6a98dfc60eca2d",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/sodium-fabric-0.8.13%2Bmc1.21.1.jar"
+    },
+    {
       "path": "mods/sound-physics-remastered-fabric-1.21.1-1.5.2.jar",
       "hash": "ace731943db3a02c375e401d18bab3756be4582015066643db9b4a9dead87fbb",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/sound-physics-remastered-fabric-1.21.1-1.5.2.jar"
@@ -630,6 +645,6 @@
   "news": {
     "title": "ยินดีต้อนรับสู่ Platoo Server!",
     "body": "กดปุ่มอัปเดตม็อดเพื่อรับไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย",
-    "date": "2026-11-30 19:47"
+    "date": "2026-11-30 21:24"
   }
 }
