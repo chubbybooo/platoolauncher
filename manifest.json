@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-29_21-19-29",
+  "version": "2026-11-30_19-47-21",
   "files": [
     {
       "path": "mods/AmbientSounds_FABRIC_v6.3.11_mc1.21.1.jar",
@@ -7,19 +7,9 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/AmbientSounds_FABRIC_v6.3.11_mc1.21.1.jar"
     },
     {
-      "path": "mods/BadOptimizations-2.4.1-1.21.1.jar",
-      "hash": "22e2467892d3706f43d1cf2aa637785bb8601c20b0098a82ab956e6a8fc4d2ba",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/BadOptimizations-2.4.1-1.21.1.jar"
-    },
-    {
       "path": "mods/BiomesOPlenty-fabric-1.21.1-21.1.0.14.jar",
       "hash": "12b70618d74324fda96e8ae051c99ea56ceba192e3edbfc7d39e87aceac7199c",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/BiomesOPlenty-fabric-1.21.1-21.1.0.14.jar"
-    },
-    {
-      "path": "mods/Chimes-v2.1.1-1.21.1-Fabric.jar",
-      "hash": "a0a6dbbbba037965d7b1b33bf1fc7eba734ebfaca019db90c9a5a41ace97a16b",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/Chimes-v2.1.1-1.21.1-Fabric.jar"
     },
     {
       "path": "mods/CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar",
@@ -192,11 +182,6 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/dynamic-fps-3.11.4%2Bminecraft-1.21.0-fabric.jar"
     },
     {
-      "path": "mods/dynamicsurroundings-neoforge-1.21.1-0.4.9.jar",
-      "hash": "f66eb89c12b366ab9cf44007e59876c56c115766fd0a961d32fa439dd0998f84",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/dynamicsurroundings-neoforge-1.21.1-0.4.9.jar"
-    },
-    {
       "path": "mods/easy_mob_farm-fabric-1.21.1-11.1.0.jar",
       "hash": "61fab534dd905f700e5a9420ef8e3543813b47ecf41e59e3ba9f168740b26420",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/easy_mob_farm-fabric-1.21.1-11.1.0.jar"
@@ -215,11 +200,6 @@
       "path": "mods/fabric-api-0.116.18+1.21.1.jar",
       "hash": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/fabric-api-0.116.18%2B1.21.1.jar"
-    },
-    {
-      "path": "mods/fabric-ctov-1.21.1-3.6.4.jar",
-      "hash": "95d33d03c5a2219db4c73c63cf45051a3909063a1f88b01b745ad6f21186d937",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/fabric-ctov-1.21.1-3.6.4.jar"
     },
     {
       "path": "mods/fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
@@ -312,21 +292,6 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/immersive_machinery-0.2.3%2B1.21.1-fabric.jar"
     },
     {
-      "path": "mods/indium-1.0.35+mc1.21.jar",
-      "hash": "13bd78303315ca8f08ea19dfacce8566e152c56615e93a07c490965f390d4ed8",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/indium-1.0.35%2Bmc1.21.jar"
-    },
-    {
-      "path": "mods/iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
-      "hash": "0ceb694040b4628bf3fa02286cfe5f0db833195669ab07f8caa4001359763eff",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar"
-    },
-    {
-      "path": "mods/jamlib-fabric-1.3.6+1.21.1.jar",
-      "hash": "84c3a6813d6fdb0446092a477a0bfde0238ab9a49efc1ab110ae4871cc3e20da",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/jamlib-fabric-1.3.6%2B1.21.1.jar"
-    },
-    {
       "path": "mods/jei-1.21.1-fabric-19.64.0.455.jar",
       "hash": "1bc14659d8cf0cd9de801f56947950521134b25eb37725ce3ea94797b9165745",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/jei-1.21.1-fabric-19.64.0.455.jar"
@@ -367,11 +332,6 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-beachparty-fabric-2.1.5.jar"
     },
     {
-      "path": "mods/letsdo-brewery-neoforge-2.1.14.jar",
-      "hash": "334c3e5dbb2a928fa072794915faa183864cd85eb004311d202b83a1516a16fa",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-brewery-neoforge-2.1.14.jar"
-    },
-    {
       "path": "mods/letsdo-candlelight-fabric-2.1.16.jar",
       "hash": "f849ca35039c229d8875b6abc557c953ce193df95c661d7f89c4e8cee52b0b6e",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-candlelight-fabric-2.1.16.jar"
@@ -402,29 +362,14 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-vinery-fabric-1.5.6.jar"
     },
     {
-      "path": "mods/letsdo-wildernature-neoforge-1.1.9.jar",
-      "hash": "25df5918730b35e3d76defa63fc0c1d815811edabcbf5a9257935ad692403768",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-wildernature-neoforge-1.1.9.jar"
-    },
-    {
       "path": "mods/libIPN-fabric-1.21.1-6.6.3.jar",
       "hash": "e26e788c5c3542353c0c45fba231e9208a01b182d890815c22df40a1946b903e",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/libIPN-fabric-1.21.1-6.6.3.jar"
     },
     {
-      "path": "mods/lithium-fabric-0.15.4+mc1.21.1.jar",
-      "hash": "92329d98c57f5a22091a0adb509fdb1d60113a5602c708b799b13134bad13baa",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/lithium-fabric-0.15.4%2Bmc1.21.1.jar"
-    },
-    {
       "path": "mods/lithostitched-1.8.1-fabric-21.1.jar",
       "hash": "04980f7e667032fc89c61c4c264565c1564b2808c57da52dcfe427fea1fee1d1",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/lithostitched-1.8.1-fabric-21.1.jar"
-    },
-    {
-      "path": "mods/lukis-grand-capitals-1.1.3.jar",
-      "hash": "58182dc8d306afd944e708e0480d939a9adc3fcdab75c0bebd122a32c63d3851",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/lukis-grand-capitals-1.1.3.jar"
     },
     {
       "path": "mods/mcw-lights-1.1.5-mc1.21.1fabric.jar",
@@ -542,19 +487,9 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/regions-unexplored-0.6.3-fabric-21.1.jar"
     },
     {
-      "path": "mods/resourcefulconfig-fabric-1.21-3.0.11.jar",
-      "hash": "8c2624ddeda09d00c42095a37281dc502c6dcaffae68a3e08c3ea57fef28425e",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/resourcefulconfig-fabric-1.21-3.0.11.jar"
-    },
-    {
       "path": "mods/resourcefullib-fabric-1.21-3.0.12.jar",
       "hash": "93064c5aff85bf5e6385470f311fd1c7de172f58b02fefb1d2920db76f8cd8b5",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/resourcefullib-fabric-1.21-3.0.12.jar"
-    },
-    {
-      "path": "mods/rightclickharvest-fabric-4.7.2-1.21.1.jar",
-      "hash": "882d6943a72b7e47f6248b7aa5e1ef08d94fcb908b28933ac00752084e013150",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/rightclickharvest-fabric-4.7.2-1.21.1.jar"
     },
     {
       "path": "mods/rusticdelight-fabric-1.21.1-1.7.1.jar",
@@ -565,16 +500,6 @@
       "path": "mods/skin_changer-fabric-1.21-0.9.2.jar",
       "hash": "5b63a4cb755c3e0c2e05a7b440ad88643aa1029dae5eb19462d4b0d945ce817a",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/skin_changer-fabric-1.21-0.9.2.jar"
-    },
-    {
-      "path": "mods/sodium-extra-fabric-0.9.5+mc1.21.1.jar",
-      "hash": "ca02f490cf28be9077078f5145d39f1415d2e6ba67acc6c037ad49009d10a7b0",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/sodium-extra-fabric-0.9.5%2Bmc1.21.1.jar"
-    },
-    {
-      "path": "mods/sodium-fabric-0.8.13+mc1.21.1.jar",
-      "hash": "3d43c14985a4deb19c654aad3393b454cf57e1ebcbba86c4ae6a98dfc60eca2d",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/sodium-fabric-0.8.13%2Bmc1.21.1.jar"
     },
     {
       "path": "mods/sound-physics-remastered-fabric-1.21.1-1.5.2.jar",
@@ -662,11 +587,6 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/trinkets-3.10.0.jar"
     },
     {
-      "path": "mods/twilightforest-fabric-1.21.1-4.8.796.jar",
-      "hash": "468c92b0186bda023ce701368afc3d6143fade4f5d3aad8691dbbf72fbb18f61",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/twilightforest-fabric-1.21.1-4.8.796.jar"
-    },
-    {
       "path": "mods/vanity_deep_forged-1.2.jar",
       "hash": "e5bbfb615de59617a09774ed581be9a6b9ca1de466e4fe3513b3c9acb57a3038",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/vanity_deep_forged-1.2.jar"
@@ -710,6 +630,6 @@
   "news": {
     "title": "ยินดีต้อนรับสู่ Platoo Server!",
     "body": "กดปุ่มอัปเดตม็อดเพื่อรับไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย",
-    "date": "2026-11-29 21:19"
+    "date": "2026-11-30 19:47"
   }
 }
