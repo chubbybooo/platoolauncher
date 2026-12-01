@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-30_21-24-46",
+  "version": "2026-12-01_20-26-04",
   "files": [
     {
       "path": "mods/AmbientSounds_FABRIC_v6.3.11_mc1.21.1.jar",
@@ -17,9 +17,9 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar"
     },
     {
-      "path": "mods/EuphoriaPatcher-1.11.1-r5.10-fabric.jar",
-      "hash": "4e66baa18a9b041fc543f90d929674f605b9bf9a30563a73f58c2f93574e8cd7",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/EuphoriaPatcher-1.11.1-r5.10-fabric.jar"
+      "path": "mods/EuphoriaPatcher-1.11.2-r5.10-fabric.jar",
+      "hash": "fc718ac2af60fbc5f05ac76ce1679a369949514d26a8e54e65292850b4a7b0ac",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/EuphoriaPatcher-1.11.2-r5.10-fabric.jar"
     },
     {
       "path": "mods/FarmersDelight-1.21.1-3.3.6+refabricated.jar",
@@ -147,6 +147,11 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/cloth-config-15.0.140-fabric.jar"
     },
     {
+      "path": "mods/connectivity-fabric-1.21-7.7.jar",
+      "hash": "8c8825175043126130d6ebf589bbc4d0e5b0e0a1666a158326b1e3fe02c12dde",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/connectivity-fabric-1.21-7.7.jar"
+    },
+    {
       "path": "mods/continuity-3.0.0+1.21.jar",
       "hash": "99fd46b834874d167ea2349a9a72947cbfa7192f927aa99bbeb4b0637aa208d4",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/continuity-3.0.0%2B1.21.jar"
@@ -160,6 +165,11 @@
       "path": "mods/crittersandcompanions-fabric-1.21.1-2.7.0.jar",
       "hash": "02f91e85b53cff8da257d74f3924f42f9ca44238d8a4c04d226470581c476341",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/crittersandcompanions-fabric-1.21.1-2.7.0.jar"
+    },
+    {
+      "path": "mods/cupboard-fabric-1.21.1-4.2.jar",
+      "hash": "9998140e52c245e656f4c3b8f15a71b425dadfd56010bf53c7245b6185bb00ce",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/cupboard-fabric-1.21.1-4.2.jar"
     },
     {
       "path": "mods/delightlib-26.05.18-1.21-fabric.jar",
@@ -207,11 +217,6 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar"
     },
     {
-      "path": "mods/fairylights-fabric-1.21.1-1.2.2.jar",
-      "hash": "d2faa9f8dd46b60646cc73485c299bd0ea4ac3d9a52ac81d193bb2dd81288fbb",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/fairylights-fabric-1.21.1-1.2.2.jar"
-    },
-    {
       "path": "mods/fantasy-2.2.0-1.21.1-fabric.jar",
       "hash": "8823ea74be8898ac7cc86878d0b9b801784f3a893edc111cab93c8488ec0fc60",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/fantasy-2.2.0-1.21.1-fabric.jar"
@@ -235,11 +240,6 @@
       "path": "mods/geckolib-fabric-1.21.1-4.9.3.jar",
       "hash": "70186c70660e8de6c58f5b28625f71ae9e80eb0ad81b5d47b62fd5809bef2ee0",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/geckolib-fabric-1.21.1-4.9.3.jar"
-    },
-    {
-      "path": "mods/ghost_villager-fabric-1.0.0+1.21.jar",
-      "hash": "a6004eb58562d47d80246f89e96ac4bdbc018e7ef2c9c438d754336572c17148",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/ghost_villager-fabric-1.0.0%2B1.21.jar"
     },
     {
       "path": "mods/gliders-1.21.1-fabric-1.1.8.jar",
@@ -337,6 +337,11 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-beachparty-fabric-2.1.5.jar"
     },
     {
+      "path": "mods/letsdo-brewery-fabric-2.1.14.jar",
+      "hash": "36a253ff8cee5c7e70265be3db927319ac821a43404f9d5d3ea2604095bac6da",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-brewery-fabric-2.1.14.jar"
+    },
+    {
       "path": "mods/letsdo-candlelight-fabric-2.1.16.jar",
       "hash": "f849ca35039c229d8875b6abc557c953ce193df95c661d7f89c4e8cee52b0b6e",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-candlelight-fabric-2.1.16.jar"
@@ -367,6 +372,11 @@
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-vinery-fabric-1.5.6.jar"
     },
     {
+      "path": "mods/letsdo-wildernature-fabric-1.1.9.jar",
+      "hash": "74d7faca54ea7d3c19a63a6b79954e04d16f728660fd624a7163f656034fa78a",
+      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/letsdo-wildernature-fabric-1.1.9.jar"
+    },
+    {
       "path": "mods/libIPN-fabric-1.21.1-6.6.3.jar",
       "hash": "e26e788c5c3542353c0c45fba231e9208a01b182d890815c22df40a1946b903e",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/libIPN-fabric-1.21.1-6.6.3.jar"
@@ -385,11 +395,6 @@
       "path": "mods/mcw-mcwfences-1.2.1-mc1.21.1fabric.jar",
       "hash": "32408564efb67ed8b02023365d19a31e80c859dbfc0e977790eb12e3a6095cba",
       "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/mcw-mcwfences-1.2.1-mc1.21.1fabric.jar"
-    },
-    {
-      "path": "mods/mcwbiomesoplenty-fabric-1.21.1-1.6.jar",
-      "hash": "955905dee1b33bb362f65706d189d16e29b27079f9b720286dcbb702e72a1159",
-      "url": "https://raw.githubusercontent.com/chubbybooo/platoolauncher/main/modpack_source/mods/mcwbiomesoplenty-fabric-1.21.1-1.6.jar"
     },
     {
       "path": "mods/medievalweapons-1.7.0.jar",
@@ -645,6 +650,6 @@
   "news": {
     "title": "ยินดีต้อนรับสู่ Platoo Server!",
     "body": "กดปุ่มอัปเดตม็อดเพื่อรับไฟล์เวอร์ชันล่าสุดก่อนเข้าเล่นได้เลย",
-    "date": "2026-11-30 21:24"
+    "date": "2026-12-01 20:26"
   }
 }
